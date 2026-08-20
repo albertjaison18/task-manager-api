@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/taskmanager}
+    username: ${DATABASE_USERNAME:taskmanager}
+    password: ${DATABASE_PASSWORD:taskmanager}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+management.endpoints.web.exposure.include: health,info
+app.jwt:
+  secret: ${JWT_SECRET:change-this-development-secret-32-chars}
+  ttl-seconds: ${JWT_TTL_SECONDS:3600}
